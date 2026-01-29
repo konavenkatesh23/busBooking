@@ -1,0 +1,211 @@
+<div class="bus-schedule-container">
+  <h2>Bus Schedule Management</h2>
+
+  <!-- Add/Edit Bus Schedule Form -->
+  <div class="form-section">
+    <h3>{{ isEditing ? 'Edit Bus Schedule' : 'Add New Bus Schedule' }}</h3>
+    <form (ngSubmit)="isEditing ? onUpdateSchedule() : onAddSchedule()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="busName">Bus Name:</label>
+          <input
+            type="text"
+            id="busName"
+            [(ngModel)]="newSchedule.BusName"
+            name="busName"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="vendor">Vendor:</label>
+          <select
+            id="vendor"
+            [(ngModel)]="newSchedule.VendorId"
+            name="vendor"
+            required
+          >
+            <option value="">Select Vendor</option>
+            <option *ngFor="let vendor of vendors" value="{{ vendor.VendorId }}">
+              {{ vendor.VendorName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="busType">Bus Type:</label>
+          <select
+            id="busType"
+            [(ngModel)]="newSchedule.BusType"
+            name="busType"
+          >
+            <option *ngFor="let type of busTypes" value="{{ type }}">
+              {{ type }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fromLocation">From Location:</label>
+          <select
+            id="fromLocation"
+            [(ngModel)]="newSchedule.FromLocationId"
+            name="fromLocation"
+            required
+          >
+            <option value="">Select Location</option>
+            <option *ngFor="let location of locations" value="{{ location.LocationId }}">
+              {{ location.LocationName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="toLocation">To Location:</label>
+          <select
+            id="toLocation"
+            [(ngModel)]="newSchedule.ToLocationId"
+            name="toLocation"
+            required
+          >
+            <option value="">Select Location</option>
+            <option *ngFor="let location of locations" value="{{ location.LocationId }}">
+              {{ location.LocationName }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="departureTime">Departure Time:</label>
+          <input
+            type="datetime-local"
+            id="departureTime"
+            [(ngModel)]="newSchedule.DepartureTime"
+            name="departureTime"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="arrivalTime">Arrival Time:</label>
+          <input
+            type="datetime-local"
+            id="arrivalTime"
+            [(ngModel)]="newSchedule.ArrivalTime"
+            name="arrivalTime"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="totalSeats">Total Seats:</label>
+          <input
+            type="number"
+            id="totalSeats"
+            [(ngModel)]="newSchedule.TotalSeats"
+            name="totalSeats"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="availableSeats">Available Seats:</label>
+          <input
+            type="number"
+            id="availableSeats"
+            [(ngModel)]="newSchedule.AvailableSeats"
+            name="availableSeats"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price:</label>
+          <input
+            type="number"
+            id="price"
+            [(ngModel)]="newSchedule.Price"
+            name="price"
+            step="0.01"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">
+          {{ isEditing ? 'Update' : 'Add' }} Schedule
+        </button>
+        <button
+          type="button"
+          (click)="resetForm()"
+          class="btn btn-secondary"
+          *ngIf="isEditing"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Bus Schedules List -->
+  <div class="list-section">
+    <h3>Bus Schedules List</h3>
+    <div *ngIf="isLoading" class="loading">Loading schedules...</div>
+    <div class="table-wrapper" *ngIf="!isLoading && busSchedules.length > 0">
+      <table class="schedules-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Bus Name</th>
+            <th>Vendor</th>
+            <th>From → To</th>
+            <th>Departure</th>
+            <th>Type</th>
+            <th>Seats</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let schedule of busSchedules">
+            <td>{{ schedule.ScheduleId }}</td>
+            <td>{{ schedule.BusName }}</td>
+            <td>{{ getVendorName(schedule.VendorId) }}</td>
+            <td>
+              {{ getLocationName(schedule.FromLocationId) }} →
+              {{ getLocationName(schedule.ToLocationId) }}
+            </td>
+            <td>{{ schedule.DepartureTime }}</td>
+            <td>{{ schedule.BusType }}</td>
+            <td>{{ schedule.AvailableSeats }}/{{ schedule.TotalSeats }}</td>
+            <td>₹{{ schedule.Price }}</td>
+            <td>
+              <button
+                (click)="onEditSchedule(schedule)"
+                class="btn btn-edit"
+              >
+                Edit
+              </button>
+              <button
+                (click)="onDeleteSchedule(schedule.ScheduleId)"
+                class="btn btn-delete"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="!isLoading && busSchedules.length === 0" class="no-data">
+      No schedules found
+    </div>
+  </div>
+</div>

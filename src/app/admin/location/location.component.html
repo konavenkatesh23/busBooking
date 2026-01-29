@@ -1,0 +1,84 @@
+<div class="location-container">
+  <h2>Location Management</h2>
+
+  <!-- Add/Edit Location Form -->
+  <div class="form-section">
+    <h3>{{ isEditing ? 'Edit Location' : 'Add New Location' }}</h3>
+    <form (ngSubmit)="isEditing ? onUpdateLocation() : onAddLocation()">
+      <div class="form-group">
+        <label for="locationName">Location Name:</label>
+        <input
+          type="text"
+          id="locationName"
+          [(ngModel)]="newLocation.LocationName"
+          name="locationName"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address:</label>
+        <textarea
+          id="address"
+          [(ngModel)]="newLocation.Address"
+          name="address"
+          required
+        ></textarea>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">
+          {{ isEditing ? 'Update' : 'Add' }} Location
+        </button>
+        <button
+          type="button"
+          (click)="resetForm()"
+          class="btn btn-secondary"
+          *ngIf="isEditing"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Locations List -->
+  <div class="list-section">
+    <h3>Locations List</h3>
+    <div *ngIf="isLoading" class="loading">Loading locations...</div>
+    <table *ngIf="!isLoading && locations.length > 0" class="locations-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Location Name</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let location of locations">
+          <td>{{ location.LocationId }}</td>
+          <td>{{ location.LocationName }}</td>
+          <td>{{ location.Address }}</td>
+          <td>
+            <button
+              (click)="onEditLocation(location)"
+              class="btn btn-edit"
+            >
+              Edit
+            </button>
+            <button
+              (click)="onDeleteLocation(location.LocationId)"
+              class="btn btn-delete"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!isLoading && locations.length === 0" class="no-data">
+      No locations found
+    </div>
+  </div>
+</div>

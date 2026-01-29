@@ -1,0 +1,136 @@
+<div class="payment-container">
+  <div class="payment-card">
+    <!-- Header -->
+    <div class="payment-header">
+      <h2>💳 Payment Gateway</h2>
+      <p>Complete your booking with UPI payment</p>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Generating payment QR code...</p>
+    </div>
+
+    <!-- Payment Details -->
+    <div *ngIf="!isLoading && payment" class="payment-details">
+      <div class="booking-summary">
+        <h3>Booking Summary</h3>
+        <div class="summary-row">
+          <span>Passenger:</span>
+          <strong>{{ passengerName }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Booking ID:</span>
+          <strong>{{ payment.BookingId }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>Amount to Pay:</span>
+          <strong class="amount">₹{{ payment.Amount }}</strong>
+        </div>
+      </div>
+
+      <!-- Payment Status Pending -->
+      <div *ngIf="paymentStatus === 'pending'" class="payment-section">
+        <h3>Step 1: Scan QR Code</h3>
+        <p class="instruction">
+          Scan this QR code using your mobile phone's UPI app (Google Pay, PhonePe, Paytm, etc.)
+        </p>
+
+        <div class="qr-code-section">
+          <img *ngIf="payment.QRCode" [src]="payment.QRCode" alt="UPI QR Code" class="qr-code">
+          <p class="qr-info">UPI ID: <strong>{{ upiId }}</strong></p>
+        </div>
+
+        <div class="payment-methods">
+          <button class="btn-copy" (click)="copyUPIId()" type="button">
+            📋 Copy UPI ID
+          </button>
+          <button class="btn-upi" (click)="openUPIApp()" type="button">
+            📱 Open UPI App
+          </button>
+        </div>
+
+        <h3 class="step-2-title">Step 2: Enter Transaction ID</h3>
+        <p class="instruction">
+          After successful payment, enter your transaction ID below to confirm:
+        </p>
+
+        <div class="form-group">
+          <input
+            type="text"
+            [(ngModel)]="transactionId"
+            placeholder="Enter Transaction ID (e.g., UPI1234567890)"
+            class="transaction-input"
+            [disabled]="paymentProcessing"
+          >
+        </div>
+
+        <button
+          class="btn-verify"
+          (click)="verifyPayment()"
+          [disabled]="!transactionId || paymentProcessing"
+          type="button"
+        >
+          <span *ngIf="!paymentProcessing">✓ Verify Payment</span>
+          <span *ngIf="paymentProcessing" class="verifying">
+            <span class="spinner-small"></span> Verifying...
+          </span>
+        </button>
+
+        <button class="btn-cancel" (click)="cancelPayment()" type="button">
+          ✕ Cancel
+        </button>
+      </div>
+
+      <!-- Payment Status Verifying -->
+      <div *ngIf="paymentStatus === 'verifying'" class="payment-section text-center">
+        <div class="spinner"></div>
+        <p>Verifying your payment...</p>
+      </div>
+
+      <!-- Payment Status Success -->
+      <div *ngIf="paymentStatus === 'success'" class="payment-section success-state">
+        <div class="success-icon">✓</div>
+        <h3>Payment Successful!</h3>
+        <p class="success-message">{{ successMessage }}</p>
+        <div class="payment-confirmation">
+          <p><strong>Payment ID:</strong> {{ payment.PaymentId }}</p>
+          <p><strong>Transaction ID:</strong> {{ payment.TransactionId }}</p>
+          <p><strong>Amount Paid:</strong> ₹{{ payment.Amount }}</p>
+          <p><strong>Status:</strong> <span class="status-badge success">{{ payment.PaymentStatus }}</span></p>
+        </div>
+        <p class="info-text">Your ticket will be confirmed shortly. Redirecting...</p>
+      </div>
+
+      <!-- Payment Status Failed -->
+      <div *ngIf="paymentStatus === 'failed'" class="payment-section failed-state">
+        <div class="error-icon">✕</div>
+        <h3>Payment Failed</h3>
+        <p class="error-message">{{ errorMessage }}</p>
+        <button class="btn-retry" (click)="retryPayment()" type="button">
+          🔄 Retry Payment
+        </button>
+        <button class="btn-cancel" (click)="cancelPayment()" type="button">
+          ✕ Cancel Booking
+        </button>
+      </div>
+
+      <!-- Error Messages -->
+      <div *ngIf="errorMessage && paymentStatus === 'pending'" class="error-alert">
+        ⚠️ {{ errorMessage }}
+      </div>
+    </div>
+
+    <!-- Payment Info Footer -->
+    <div class="payment-footer">
+      <p><strong>ℹ️ Payment Information:</strong></p>
+      <ul>
+        <li>Payment is secure and encrypted</li>
+        <li>Only scan with authorized UPI apps</li>
+        <li>Ticket will be issued after payment confirmation</li>
+        <li>Supported apps: Google Pay, PhonePe, Paytm, BHIM</li>
+      </ul>
+    </div>
+  </div>
+</div>

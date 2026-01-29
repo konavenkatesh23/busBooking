@@ -1,0 +1,72 @@
+<div class="bus-selection-container">
+  <div class="header">
+    <button (click)="backToSearch()" class="back-btn">← Back to Search</button>
+    <h1>Select a Bus</h1>
+  </div>
+
+  <div class="filters">
+    <p *ngIf="searchCriteria">
+      <strong>From:</strong> {{ getLocationName(searchCriteria.fromLocationId) }} →
+      <strong>To:</strong> {{ getLocationName(searchCriteria.toLocationId) }}
+      <strong>Date:</strong> {{ searchCriteria.travelDate }}
+    </p>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>Loading buses...</p>
+  </div>
+
+  <div class="buses-container" *ngIf="!isLoading">
+    <div *ngIf="filteredBuses.length > 0" class="buses-list">
+      <div *ngFor="let bus of filteredBuses" class="bus-card">
+        <div class="bus-header">
+          <h3>{{ bus.BusName }}</h3>
+          <span class="bus-type">{{ bus.BusType }}</span>
+        </div>
+
+        <div class="bus-details">
+          <div class="detail-row">
+            <div class="time-section">
+              <div class="time">{{ bus.DepartureTime }}</div>
+              <div class="label">Departure</div>
+            </div>
+            <div class="duration">
+              <div class="route-line"></div>
+              <div class="hours">~4h 30m</div>
+            </div>
+            <div class="time-section">
+              <div class="time">{{ bus.ArrivalTime }}</div>
+              <div class="label">Arrival</div>
+            </div>
+          </div>
+
+          <div class="detail-row seats-info">
+            <div class="info-item">
+              <strong>Available Seats:</strong>
+              <span class="seats-count">{{ bus.AvailableSeats }}/{{ bus.TotalSeats }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Amenities:</strong>
+              <span class="amenities">WiFi, USB, Snacks</span>
+            </div>
+          </div>
+
+          <div class="price-section">
+            <div class="price">
+              <span class="currency">₹</span>
+              <span class="amount">{{ bus.Price }}</span>
+            </div>
+            <button (click)="selectBus(bus)" class="select-btn">
+              Select Bus
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="filteredBuses.length === 0" class="no-buses">
+      <p>No buses available for your search criteria</p>
+      <button (click)="backToSearch()" class="back-btn">Try Another Search</button>
+    </div>
+  </div>
+</div>

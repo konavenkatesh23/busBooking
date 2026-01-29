@@ -1,0 +1,90 @@
+<div class="search-container">
+  <div class="search-hero">
+    <h1>Book Your Bus Ticket</h1>
+    <p>Find and book buses for your next journey</p>
+  </div>
+
+  <div class="search-card">
+    <h2>Search Buses</h2>
+    <form (ngSubmit)="onSearch()">
+      <div class="search-form">
+        <div class="form-group">
+          <label for="fromLocation">From Location:</label>
+          <select
+            id="fromLocation"
+            [(ngModel)]="fromLocationId"
+            name="fromLocation"
+            required
+          >
+            <option value="">Select From Location</option>
+            <option *ngFor="let location of locations" value="{{ location.LocationId }}">
+              {{ location.LocationName }}
+            </option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          (click)="swapLocations()"
+          class="swap-btn"
+          title="Swap locations"
+        >
+          ⇄
+        </button>
+
+        <div class="form-group">
+          <label for="toLocation">To Location:</label>
+          <select
+            id="toLocation"
+            [(ngModel)]="toLocationId"
+            name="toLocation"
+            required
+          >
+            <option value="">Select To Location</option>
+            <option *ngFor="let location of locations" value="{{ location.LocationId }}">
+              {{ location.LocationName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="travelDate">Travel Date:</label>
+          <input
+            type="date"
+            id="travelDate"
+            [(ngModel)]="travelDate"
+            name="travelDate"
+            [min]="getTodayDate()"
+            required
+          />
+        </div>
+
+        <button type="submit" class="search-btn">
+          Search Buses
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="info-section">
+    <h2>Why Book With Us?</h2>
+    <div class="info-cards">
+      <div class="info-card">
+        <h3>✓ Best Prices</h3>
+        <p>Get the best deals on bus tickets with special discounts</p>
+      </div>
+      <div class="info-card">
+        <h3>✓ Safe & Secure</h3>
+        <p>Your booking is secured with the latest encryption technology</p>
+      </div>
+      <div class="info-card">
+        <h3>✓ Easy Booking</h3>
+        <p>Book your ticket in just a few clicks</p>
+      </div>
+      <div class="info-card">
+        <h3>✓ 24/7 Support</h3>
+        <p>Customer support available round the clock</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="booking-admin-container">
+  <h2>Booking Management</h2>
+
+  <!-- Bookings List -->
+  <div class="list-section">
+    <h3>All Bookings</h3>
+    <div *ngIf="isLoading" class="loading">Loading bookings...</div>
+    <div class="table-wrapper" *ngIf="!isLoading && bookings.length > 0">
+      <table class="bookings-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Schedule ID</th>
+            <th>Passenger Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Seats</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th>Booking Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of bookings">
+            <td>{{ booking.BookingId }}</td>
+            <td>{{ booking.ScheduleId }}</td>
+            <td>{{ booking.PassengerName }}</td>
+            <td>{{ booking.PassengerEmail }}</td>
+            <td>{{ booking.PassengerPhone }}</td>
+            <td>{{ booking.NumberOfSeats }}</td>
+            <td>₹{{ booking.TotalPrice }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(booking.BookingStatus)">
+                {{ booking.BookingStatus }}
+              </span>
+            </td>
+            <td>{{ booking.BookingDate | date : 'short' }}</td>
+            <td>
+              <div class="status-dropdown">
+                <select
+                  [(ngModel)]="booking.BookingStatus"
+                  (change)="onUpdateBookingStatus(booking, booking.BookingStatus)"
+                  class="status-select"
+                  title="Update booking status"
+                >
+                  <option *ngFor="let status of bookingStatuses" value="{{ status }}">
+                    {{ status }}
+                  </option>
+                </select>
+              </div>
+              <button
+                (click)="onDeleteBooking(booking.BookingId)"
+                class="btn btn-delete"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="!isLoading && bookings.length === 0" class="no-data">
+      No bookings found
+    </div>
+  </div>
+</div>

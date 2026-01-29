@@ -1,0 +1,33 @@
+<div class="bus-list-container">
+  <button class="btn btn-secondary mb-3" (click)="goBack()">← Back to Search</button>
+  <h3>Select a Bus</h3>
+
+  <div class="summary">
+    <strong>From:</strong> {{ locationName(fromLocationId) }} →
+    <strong>To:</strong> {{ locationName(toLocationId) }}
+    <strong>Date:</strong> {{ travelDate }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading buses...</div>
+
+  <div *ngIf="!isLoading && schedules.length === 0" class="no-data">
+    <p>No buses available for your search criteria</p>
+    <button class="btn btn-primary" (click)="goBack()">Try Another Search</button>
+  </div>
+
+  <div *ngIf="!isLoading && schedules.length > 0" class="cards">
+    <div class="bus-card" *ngFor="let s of schedules">
+      <div class="bus-card-header">
+        <div class="bus-name">{{ s.BusName }}</div>
+        <div class="price">₹{{ s.Price }}</div>
+      </div>
+      <div class="bus-card-body">
+        <div><strong>Vendor:</strong> {{ s.VendorName || s.VendorId }}</div>
+        <div><strong>Route:</strong> {{ locationName(s.FromLocationId) }} → {{ locationName(s.ToLocationId) }}</div>
+        <div><strong>Departure:</strong> {{ s.DepartureTime }}</div>
+        <div><strong>Type:</strong> {{ s.BusType }}</div>
+        <div><strong>Seats:</strong> {{ s.AvailableSeats }}</div>
+      </div>
+    </div>
+  </div>
+</div>

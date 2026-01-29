@@ -1,0 +1,210 @@
+.bus-selection-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20px;
+}
+
+.header {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.back-btn {
+  padding: 10px 20px;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.back-btn:hover {
+  background-color: #764ba2;
+}
+
+.header h1 {
+  color: #333;
+  flex: 1;
+}
+
+.filters {
+  max-width: 1000px;
+  margin: 0 auto 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filters p {
+  color: #666;
+  margin: 0;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  color: #666;
+}
+
+.buses-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.buses-list {
+  display: grid;
+  gap: 20px;
+}
+
+.bus-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bus-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bus-header {
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bus-header h3 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.bus-type {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.9em;
+}
+
+.bus-details {
+  padding: 20px;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.time-section {
+  text-align: center;
+}
+
+.time {
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #333;
+}
+
+.label {
+  font-size: 0.9em;
+  color: #999;
+  margin-top: 5px;
+}
+
+.duration {
+  flex: 1;
+  text-align: center;
+  margin: 0 20px;
+}
+
+.route-line {
+  height: 2px;
+  background: #ddd;
+  margin-bottom: 10px;
+}
+
+.hours {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.seats-info {
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+.info-item {
+  display: flex;
+  gap: 10px;
+  color: #666;
+}
+
+.seats-count {
+  font-weight: bold;
+  color: #667eea;
+}
+
+.amenities {
+  font-size: 0.9em;
+}
+
+.price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  margin-top: 15px;
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.currency {
+  font-size: 0.8em;
+  margin-right: 5px;
+}
+
+.select-btn {
+  padding: 12px 30px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.select-btn:hover {
+  background-color: #218838;
+}
+
+.no-buses {
+  text-align: center;
+  padding: 50px;
+  background: white;
+  border-radius: 8px;
+  color: #666;
+}
+
+.no-buses p {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+}

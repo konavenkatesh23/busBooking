@@ -1,0 +1,110 @@
+<div class="vendor-container">
+  <h2>Vendor Management</h2>
+
+  <!-- Add/Edit Vendor Form -->
+  <div class="form-section">
+    <h3>{{ isEditing ? 'Edit Vendor' : 'Add New Vendor' }}</h3>
+    <form (ngSubmit)="isEditing ? onUpdateVendor() : onAddVendor()">
+      <div class="form-group">
+        <label for="vendorName">Vendor Name:</label>
+        <input
+          type="text"
+          id="vendorName"
+          [(ngModel)]="newVendor.VendorName"
+          name="vendorName"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="newVendor.Email"
+          name="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number:</label>
+        <input
+          type="tel"
+          id="phone"
+          [(ngModel)]="newVendor.PhoneNumber"
+          name="phone"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address:</label>
+        <textarea
+          id="address"
+          [(ngModel)]="newVendor.Address"
+          name="address"
+          required
+        ></textarea>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-primary">
+          {{ isEditing ? 'Update' : 'Add' }} Vendor
+        </button>
+        <button
+          type="button"
+          (click)="resetForm()"
+          class="btn btn-secondary"
+          *ngIf="isEditing"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Vendors List -->
+  <div class="list-section">
+    <h3>Vendors List</h3>
+    <div *ngIf="isLoading" class="loading">Loading vendors...</div>
+    <table *ngIf="!isLoading && vendors.length > 0" class="vendors-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let vendor of vendors">
+          <td>{{ vendor.VendorId }}</td>
+          <td>{{ vendor.VendorName }}</td>
+          <td>{{ vendor.Email }}</td>
+          <td>{{ vendor.PhoneNumber }}</td>
+          <td>{{ vendor.Address }}</td>
+          <td>
+            <button
+              (click)="onEditVendor(vendor)"
+              class="btn btn-edit"
+            >
+              Edit
+            </button>
+            <button
+              (click)="onDeleteVendor(vendor.VendorId)"
+              class="btn btn-delete"
+            >
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!isLoading && vendors.length === 0" class="no-data">
+      No vendors found
+    </div>
+  </div>
+</div>

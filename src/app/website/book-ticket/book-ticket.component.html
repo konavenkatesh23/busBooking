@@ -1,0 +1,145 @@
+<div class="book-ticket-container">
+  <!-- Payment Gateway -->
+  <div *ngIf="showPayment && paymentPending" class="payment-overlay">
+    <app-payment
+      [bookingId]="tempBooking?.ScheduleId || 0"
+      [amount]="selectedSeatsData?.totalPrice || 0"
+      [passengerName]="passengerForm.name"
+      (paymentSuccess)="onPaymentSuccess($event)"
+      (paymentCancel)="onPaymentCancel()"
+    ></app-payment>
+  </div>
+
+  <!-- Booking Form (before payment) -->
+  <div *ngIf="!bookingSuccess && !showPayment" class="booking-form-container">
+    <div class="form-header">
+      <h1>Complete Your Booking</h1>
+    </div>
+
+    <div class="booking-content">
+      <div class="booking-details">
+        <h2>Trip Details</h2>
+        <div *ngIf="selectedBus" class="trip-info">
+          <div class="info-row">
+            <span class="label">Bus Name:</span>
+            <span class="value">{{ selectedBus.BusName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Bus Type:</span>
+            <span class="value">{{ selectedBus.BusType }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Departure Time:</span>
+            <span class="value">{{ selectedBus.DepartureTime }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Arrival Time:</span>
+            <span class="value">{{ selectedBus.ArrivalTime }}</span>
+          </div>
+          <div class="info-row" *ngIf="selectedSeatsData">
+            <span class="label">Selected Seats:</span>
+            <span class="value">
+              {{ selectedSeatsData.seats.join(', ') }}
+            </span>
+          </div>
+          <div class="info-row" *ngIf="selectedSeatsData">
+            <span class="label">Number of Seats:</span>
+            <span class="value">{{ selectedSeatsData.numberOfSeats }}</span>
+          </div>
+          <div class="info-row total">
+            <span class="label">Total Amount:</span>
+            <span class="value">₹{{ selectedSeatsData?.totalPrice }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="passenger-form">
+        <h2>Passenger Details</h2>
+        <form (ngSubmit)="submitBooking()">
+          <div class="form-group">
+            <label for="name">Full Name:</label>
+            <input
+              type="text"
+              id="name"
+              [(ngModel)]="passengerForm.name"
+              name="name"
+              required
+              placeholder="Enter your full name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              [(ngModel)]="passengerForm.email"
+              name="email"
+              required
+              placeholder="Enter your email address"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input
+              type="tel"
+              id="phone"
+              [(ngModel)]="passengerForm.phone"
+              name="phone"
+              required
+              placeholder="Enter your phone number"
+            />
+          </div>
+
+          <div class="form-group checkbox">
+            <input
+              type="checkbox"
+              id="terms"
+              [(ngModel)]="passengerForm.acceptTerms"
+              name="terms"
+            />
+            <label for="terms">
+              I accept the terms and conditions and privacy policy
+            </label>
+          </div>
+
+          <div *ngIf="bookingError" class="error-message">
+            {{ bookingError }}
+          </div>
+
+          <button type="submit" class="btn-submit" [disabled]="isLoading">
+            {{ isLoading ? 'Processing...' : 'Proceed to Payment' }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Success -->
+  <div *ngIf="bookingSuccess" class="success-container">
+    <div class="success-message">
+      <div class="success-icon">✓</div>
+      <h1>Booking Confirmed!</h1>
+      <p>Your booking has been successfully completed and payment verified.</p>
+      <div class="booking-details-success">
+        <p *ngIf="bookingId"><strong>Booking ID:</strong> #{{ bookingId }}</p>
+        <p><strong>Passenger Name:</strong> {{ passengerForm.name }}</p>
+        <p><strong>Email:</strong> {{ passengerForm.email }}</p>
+        <p><strong>Phone:</strong> {{ passengerForm.phone }}</p>
+        <p *ngIf="selectedSeatsData">
+          <strong>Seats:</strong> {{ selectedSeatsData.seats.join(', ') }}
+        </p>
+        <p *ngIf="selectedSeatsData">
+          <strong>Total Amount Paid:</strong> ₹{{ selectedSeatsData.totalPrice }}
+        </p>
+      </div>
+      <p class="confirmation-note">
+        A confirmation email with your ticket has been sent to {{ passengerForm.email }}
+      </p>
+      <button (click)="bookNewTicket()" class="btn-new-booking">
+        Book Another Ticket
+      </button>
+    </div>
+  </div>
+</div>

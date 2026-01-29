@@ -1,0 +1,41 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <h1>🚌 Bus Booking System</h1>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <button class="menu-toggle" (click)="toggleAdminMenu()">
+            Admin ▼
+          </button>
+          <div class="dropdown" *ngIf="isAdminOpen">
+            <a (click)="navigate('/admin/vendor')">Vendor Management</a>
+            <a (click)="navigate('/admin/location')">Location Management</a>
+            <a (click)="navigate('/admin/bus-schedule')">Bus Schedule</a>
+            <a (click)="navigate('/admin/booking')">Booking Management</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button class="menu-toggle" (click)="toggleWebsiteMenu()">
+            Website ▼
+          </button>
+          <div class="dropdown" *ngIf="isWebsiteOpen">
+            <a (click)="navigate('/website/search')">Search Buses</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/" class="nav-link">Home</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Bus Booking System. All rights reserved.</p>
+  </footer>
+</div>

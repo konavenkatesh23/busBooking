@@ -1,0 +1,73 @@
+<div class="ticket-selection-container">
+  <div class="header">
+    <button (click)="backToBusSelection()" class="back-btn">← Back</button>
+    <h1>Select Your Seats</h1>
+  </div>
+
+  <div class="content" *ngIf="selectedBus">
+    <div class="seat-layout">
+      <div class="bus-info">
+        <h2>{{ selectedBus.BusName }}</h2>
+        <p>Bus Type: {{ selectedBus.BusType }}</p>
+      </div>
+
+      <div class="seats-grid">
+        <div class="seats-display">
+          <div class="seat-row" *ngFor="let i of [0,1,2,3,4]">
+            <div
+              *ngFor="let seat of seats | slice: i*seatsPerRow : (i+1)*seatsPerRow"
+              [ngClass]="getSeatClass(seat)"
+              (click)="toggleSeatSelection(seat)"
+              class="seat"
+              [title]="seat.seatNumber"
+            >
+              {{ seat.seatNumber }}
+            </div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-seat seat-available"></span>
+            <label>Available</label>
+          </div>
+          <div class="legend-item">
+            <span class="legend-seat seat-selected"></span>
+            <label>Selected</label>
+          </div>
+          <div class="legend-item">
+            <span class="legend-seat seat-unavailable"></span>
+            <label>Unavailable</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-summary">
+      <h3>Booking Summary</h3>
+      <div class="summary-row">
+        <span>Selected Seats:</span>
+        <strong>{{ selectedSeats.join(', ') || 'None' }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Number of Seats:</span>
+        <strong>{{ selectedSeats.length }}</strong>
+      </div>
+      <div class="summary-row">
+        <span>Price per Seat:</span>
+        <strong>₹{{ selectedBus.Price }}</strong>
+      </div>
+      <div class="summary-row total">
+        <span>Total Price:</span>
+        <strong>₹{{ totalPrice }}</strong>
+      </div>
+      <button
+        (click)="proceedToBooking()"
+        class="proceed-btn"
+        [disabled]="selectedSeats.length === 0"
+      >
+        Proceed to Booking
+      </button>
+    </div>
+  </div>
+</div>
